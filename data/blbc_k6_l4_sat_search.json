@@ -1,0 +1,26 @@
+{
+ "8x8_16": {
+  "status": "TIMEOUT",
+  "set": null,
+  "iterations": 3032,
+  "seconds": 60.0
+ },
+ "8x8_17": {
+  "status": "TIMEOUT",
+  "set": null,
+  "iterations": 2700,
+  "seconds": 246.7
+ },
+ "9x9_17": {
+  "status": "TIMEOUT",
+  "set": null,
+  "iterations": 6731,
+  "seconds": 240.0
+ },
+ "10x10_17": {
+  "status": "TIMEOUT",
+  "set": null,
+  "iterations": 9383,
+  "seconds": 300.0
+ }
+}
