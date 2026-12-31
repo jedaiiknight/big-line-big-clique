@@ -1,52 +1,45 @@
-# A 16-point set with no 4 collinear and no 6 pairwise visible points
+# A 19-point set with no 4 collinear and no 6 pairwise visible points
 
-The Big-Line-Big-Clique conjecture (Kára, Pór and Wood, 2005) says every large enough finite planar point set has ℓ collinear points or k pairwise visible points. Two points are visible if no other point of the set lies on the open segment between them.
+N(4,6) is the least n such that every set of n points in the plane has 4 collinear points or 6 pairwise visible points (big-line-big-clique conjecture, Kára, Pór and Wood 2005; two points are visible if no other point of the set lies strictly between them).
 
-For ℓ = 4, k = 6, write N(4,6) for the least n such that every set of n points has 4 collinear or 6 pairwise visible points. N(4,6) is finite (Bonnet, arXiv:2608.19468), and N(4,6) ≤ 880 (Cambie, arXiv:2609.21035). Cambie writes that the exact value is "somewhere between 16 and 600", with no construction given.
+Known: N(4,6) is finite (Bonnet, arXiv:2608.19468) and N(4,6) <= 880 (Cambie, arXiv:2609.21035).
 
-## The set
+**This repository: N(4,6) >= 20**, by the 19-point set
 
-16 integer points on an 8×8 grid:
+    (0,0) (10,10) (16,19) (17,20) (18,17) (18,22) (18,29) (19,16) (20,14) (20,20)
+    (20,26) (21,24) (22,11) (22,18) (22,23) (23,20) (24,21) (26,24) (32,28)
 
-```
-(0,0) (0,1) (1,1) (1,3) (2,3) (2,6) (2,7) (3,4)
-(3,5) (3,7) (4,3) (4,4) (4,6) (6,4) (6,5) (7,5)
-```
+Run `python verify.py` (standard library only, exact integers, every subset tested).
 
-It has no 4 collinear points and no 6 pairwise visible points, so **N(4,6) ≥ 17**.
+## Why it works
 
-## Check it yourself
+The points split into colour classes of sizes 4,4,4,4,3, and two points are blocked exactly when they have the same colour. The visibility graph is the complete 5-partite graph K(4,4,4,4,3), so 6 visible points would need 6 colours. In the language of Aloupis, Ballinger, Collette, Langerman, Pór and Wood ("Blocking coloured point sets", arXiv:1002.0190) it is a {4,4,4,4,3}-blocked set.
 
-```
-python verify.py
-```
+Each colour class can be listed and checked by hand; see `CLASSES` in `verify.py`.
 
-Standard library only, exact integer arithmetic. It tests every 4-subset for collinearity and every 6-subset for pairwise visibility directly. Output:
+## Results
 
-```
-points: 16
-4-point collinear subsets: 0
-visible pairs: 99 of 120 (blocked: 21)
-pairwise-visible 5-sets: 216
-pairwise-visible 6-sets: 0
-VALID
-```
+| Claim | Status |
+|---|---|
+| N(4,6) >= 20 | proved by the set above |
+| Largest valid set on an 8x8 grid is 16 | exhaustive computer search (`search/ex.cpp`) |
+| Largest valid set on an 8x9 grid is 16, on 9x9 is 17 | same |
+| A 20-point set | not found; not ruled out |
 
-## How it was found, and what else was tried
+The 17-point set on the 9x9 grid is symmetric under quarter turns, with visibility graph K(4,4,4,4,1).
 
-Found by randomized local search on integer grids. Further searches, all finding no 17-point set:
+The exhaustive search adds points left to right. Visibility among the first m points in that order depends only on those m points, so an invalid prefix can be discarded. It was cross-checked against plain brute force on 3x4, 4x4 and 5x4 grids (9, 10, 12).
 
-- simulated annealing on 8×8 to 12×12 grids (best: 16 on 8×8, 15 on the rest)
-- plateau search from this set on 10×10 to 14×14 grids: no point can be added, and no one-point swap gives another valid 16-point set (this set is locally rigid)
-- multi-start iterated greedy search on 8×8 to 12×12 grids for about 12 minutes: best 16, five distinct 16-point sets up to translation
-- a lazy SAT encoding (CaDiCaL) timed out on every grid tried; it proves nothing either way
+## What was tried for 20
 
-None of this shows N(4,6) = 17. A 17-point set may exist on larger grids or off the integer lattice.
+- Coloured annealing, 5 colours, grids 30x30 to 125x125, about 20 minutes on 8 cores: one near miss with a single bad pair, no valid set. No single-point swap repairs it, over all intersection points of lines through its pairs.
+- Exact extension and one-point swaps of known 18- and 19-point sets using all rational intersection points (`search/walk.cpp`; coordinates up to 300 in the longest run): over 7,000 further 19-point sets, no 20-point set.
+- 5-fold rotational symmetry with coordinates in Z[zeta_5] (`search/pent.cpp`, short runs): 15-point sets are easy, none with 16, 20 or 21.
 
-Raw search outputs are in `data/`.
+These are failed searches, not proofs.
 
-## Status
+## Relation to earlier work
 
-Cambie's paper gives the lower figure of 16 with no construction or citation. As of 31 December 2026, he confirmed by email that he did not know of a 16-point example, so N(4,6) ≥ 17 improves the lower bound he had in mind by one. He noted it may have appeared elsewhere in the meantime; a literature search found no published construction.
+arXiv:1002.0190 shows five classes of 3 can be blocked (its Proposition 12), which already implies N(4,6) >= 16. Hujter and Kisfaludi-Bak (arXiv:1410.7273) study the 5-colour case and give an upper bound but no 5-colour construction. We found no published set with 16 or more points; a literature search cannot rule one out.
 
-No 17-point set has been found, and none is claimed.
+An earlier version of this repository gave a 16-point set (N(4,6) >= 17) and described it as rigid. 16-point sets turn out to be plentiful.
