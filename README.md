@@ -1,8 +1,10 @@
 # A 19-point set with no 4 collinear and no 6 pairwise visible points
 
-N(4,6) is the least n such that every set of n points in the plane has 4 collinear points or 6 pairwise visible points (big-line-big-clique conjecture, Kára, Pór and Wood 2005; two points are visible if no other point of the set lies strictly between them).
+N(4,6) is the least n such that every set of n points in the plane has 4 collinear points or 6 pairwise visible points. Two points are visible if no other point of the set lies strictly between them.
 
-Known: N(4,6) is finite (Bonnet, arXiv:2608.19468) and N(4,6) <= 880 (Cambie, arXiv:2609.21035).
+The big-line-big-clique conjecture (Kára, Pór and Wood, 2005) says such a threshold exists for every pair of sizes. Two proofs of the full conjecture were posted on 13 December 2026: Neel Sarkar (arXiv:2612.20478) and Scott Duke Kominers (Hexagon 2612.01532), each with a public Lean formalization. We have not checked either proof or rerun the Lean checks. Both show that a threshold exists without giving its size, so the exact value of N(4,6) is still undetermined.
+
+Known for this case: N(4,6) is finite (Bonnet, arXiv:2608.19468) and N(4,6) <= 880 (Cambie, arXiv:2609.21035). With the set below, 20 <= N(4,6) <= 880.
 
 **This repository: N(4,6) >= 20**, by the 19-point set
 
