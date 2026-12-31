@@ -47,4 +47,6 @@ Raw search outputs are in `data/`.
 
 ## Status
 
-Whether a 16-point set was already known is unclear: Cambie's lower figure of 16 comes with no construction or citation.
+Cambie's paper gives the lower figure of 16 with no construction or citation. As of 31 December 2026, he confirmed by email that he did not know of a 16-point example, so N(4,6) ≥ 17 improves the lower bound he had in mind by one. He noted it may have appeared elsewhere in the meantime; a literature search found no published construction.
+
+No 17-point set has been found, and none is claimed.
